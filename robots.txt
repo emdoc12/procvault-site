@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emdoc12.github.io/procvault-site/sitemap.xml
