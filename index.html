@@ -65,6 +65,16 @@
   .shot-nav button { background:var(--panel); border:1px solid var(--edge); color:var(--ink);
                      border-radius:999px; width:44px; height:36px; font-size:18px; cursor:pointer; }
   .shot-nav button:hover { border-color:var(--accent); color:var(--accent); }
+  /* iPhone Duo open-screen shots, below the iPhone strip. */
+  .duo { margin:26px 0 6px; }
+  .duo h2 { margin:0 0 4px; }
+  .duo-caption { color:var(--muted); margin:0 0 14px; font-size:15px; }
+  .duo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .duo-grid figure { margin:0; }
+  .duo-grid img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--edge);
+                  cursor:zoom-in; }
+  .duo-grid figcaption { color:var(--muted); font-size:13px; margin:7px 2px 0; }
+  @media (max-width:760px) { .duo-grid { grid-template-columns:1fr; gap:18px; } }
   .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82);
               z-index:50; align-items:center; justify-content:center; cursor:zoom-out; }
   .lightbox.open { display:flex; }
@@ -98,16 +108,37 @@
   <p class="soon">Now available on the App Store. Free to download — Pro unlocks the sign-off tools.</p>
 
   <div class="shots" id="shots">
-    <img src="img/02-signature.png" alt="Supervisor signing a procedure on the phone at the bedside">
-    <img src="img/03-autofill.png" alt="Hospital competency form auto-filled with evaluator signatures">
-    <img src="img/04-attestation.png" alt="Attestation PDF with individual supervisor signatures">
-    <img src="img/01-dashboard.png" alt="Dashboard with procedure counts and progress bars">
-    <img src="img/05-log.png" alt="Two-tap procedure logging grid">
+    <img src="img/02-log-grid.png" alt="Log Procedure screen with procedure tiles grouped by Airway, Vascular and Thoracic">
+    <img src="img/07-log-entry.png" alt="Central Line log entry with role, date, ultrasound guidance and optional outcome fields">
+    <img src="img/01-dashboard.png" alt="Dashboard with procedure counts, an awaiting-signature list and progress by procedure">
+    <img src="img/04-history.png" alt="History list of logged procedures grouped by month, with signed entries marked">
+    <img src="img/06-targets.png" alt="Targets list showing progress toward procedure goals by role and time window">
+    <img src="img/05-signoff-tools.png" alt="Sign-Off screen with Generate Attestation PDF, hospital form import and scan, and standards-aligned templates">
+    <img src="img/03-form-fill.png" alt="Fill Form screen showing a hospital ultrasound-guided peripheral IV competency checklist PDF">
   </div>
   <div class="shot-nav">
     <button type="button" aria-label="Previous screenshots" onclick="scrollShots(-1)">‹</button>
     <button type="button" aria-label="Next screenshots" onclick="scrollShots(1)">›</button>
   </div>
+
+  <section class="duo" aria-labelledby="duo-heading">
+    <h2 id="duo-heading">iPhone Duo</h2>
+    <p class="duo-caption">Works on iPhone Duo, folded or open.</p>
+    <div class="duo-grid">
+      <figure>
+        <img src="img/duo-fill-fields.png" width="1400" height="985" loading="lazy" alt="Fill Form on the open iPhone Duo screen, with the competency form page on the left and its fields on the right">
+        <figcaption>Form fields beside the page</figcaption>
+      </figure>
+      <figure>
+        <img src="img/duo-dashboard.png" width="1400" height="985" loading="lazy" alt="Dashboard on the open iPhone Duo screen, with a sidebar for Dashboard, Log, History, Sign-Off and Targets on the left">
+        <figcaption>Sidebar on the open screen</figcaption>
+      </figure>
+      <figure>
+        <img src="img/duo-signature.png" width="1400" height="985" loading="lazy" alt="Supervisor Signature screen on the open iPhone Duo screen, with the attestation details on the left and the signature pad on the right">
+        <figcaption>Signature pad on the open screen</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightbox-img" src="" alt="Screenshot enlarged">
@@ -203,7 +234,7 @@
   }
   window.addEventListener("resize", updateShotNav);
   window.addEventListener("load", updateShotNav);
-  document.querySelectorAll("#shots img").forEach(img => {
+  document.querySelectorAll("#shots img, .duo-grid img").forEach(img => {
     img.addEventListener("click", () => {
       document.getElementById("lightbox-img").src = img.src;
       document.getElementById("lightbox").classList.add("open");
